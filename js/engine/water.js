@@ -19,7 +19,7 @@ void main(){vec4 m=texture2D(tM,vUv);float a=1.-smoothstep(.35,.65,m.r);if(a<.01
  c+=vec3(.55,.65,1.)*pow(n(p*7.+vec2(t*.9,-t*.7)),22.)*1.4;
  c=mix(c,uFogC,smoothstep(uFogN,uFogF,vFD));gl_FragColor=vec4(c,a);}`;
 let water=null;
-const REFL={rt:null,v:new THREE.Vector2(),cam:new THREE.PerspectiveCamera(),bias:new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),hide:[],forest:[],near:[],tiles:null,fr:new THREE.Frustum(),pm:new THREE.Matrix4()};
+const REFL={rt:null,v:new THREE.Vector2(),cam:new THREE.PerspectiveCamera(),bias:new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),hide:[],near:[],tiles:null,fr:new THREE.Frustum(),pm:new THREE.Matrix4()};
 // Small details only show in the water when they stand near it. Puts a list's near-water items first and returns how many there are,
 // so the mirror pass can draw just those.
 function nearWaterFirst(L,reach){const C=4,X0=-64,Y0=-48,W=(MW-X0)/C,H=(MH-Y0)/C,wet=new Uint8Array(W*H),r=Math.ceil(reach/C);
@@ -40,6 +40,4 @@ function renderRefl(t){if(!water)return;const u=water.material.uniforms;u.t.valu
  const c=REFL.cam,WY=water.position.y;c.fov=camera.fov;c.aspect=camera.aspect;c.near=camera.near;c.far=camera.far;c.updateProjectionMatrix();
  c.position.set(camera.position.x,2*WY-camera.position.y,camera.position.z);c.up.set(0,-1,0);c.lookAt(target.x,2*WY-target.y,target.z);c.updateMatrixWorld();
  u.tMat.value.copy(REFL.bias).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
- const hide=Q.q.refl==='city'?REFL.hide.concat(REFL.forest):REFL.hide; // Medium leaves the forest out of the mirror image
- hide.forEach(o=>o.visible=false);REFL.near.forEach(([m,n])=>m.count=n);renderer.setRenderTarget(REFL.rt);renderer.render(scene,c);
- hide.forEach(o=>o.visible=true);REFL.near.forEach(([m])=>m.count=m.userData.list.length);}
+ setDetail(c.position,'mirror');REFL.hide.forEach(o=>o.visible=false);renderer.setRenderTarget(REFL.rt);renderer.render(scene,c);REFL.hide.forEach(o=>o.visible=true);}

@@ -106,3 +106,5 @@ html,body{margin:0;height:100%;background:#05040c;color:var(--txt);font-family:u
 #fail{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#05040c}
 #fail h2{margin:0;font-size:22px}#fail p{margin:0;max-width:420px;color:#d3d0f0;font-size:15px;line-height:1.5}
 #fail button{margin-top:8px;min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#ff3da5;color:#0a0b16;font:inherit;font-weight:800;cursor:pointer}
+/* touch devices: solid panels, because blurring the moving map behind them is slow in mobile browsers */
+@media (pointer:coarse){.card,.tab{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,11,30,.93)}}

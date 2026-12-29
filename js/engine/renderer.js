@@ -2,7 +2,7 @@
 // ---------------- RENDERER / NIGHT SCENE ----------------
 const $=s=>document.getElementById(s);
 const wrap=$('wrap'),labelsEl=$('labels'),info=$('info'),legend=$('legend'),tip=$('tip'),needle=$('needle');
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+const renderer=new THREE.WebGLRenderer({antialias:!matchMedia('(pointer:coarse)').matches,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setClearColor(0x05040c);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 wrap.insertBefore(renderer.domElement,wrap.firstChild);

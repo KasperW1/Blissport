@@ -1,11 +1,12 @@
 'use strict';
 // ---------------- QUALITY SETTINGS (Auto / Basic / Low / Medium / High) ----------------
 // Auto picks a level from the device and steps down if the map can't keep up. ?quality=basic|low|medium|high|auto in the URL forces a mode.
-// pr: sharpness, refl: 'all' | 'city' (without the forest) | false, forest: share of the wild trees drawn, cap: limit the frame rate, min: Auto steps down below this many fps
-const QL={basic:{pr:.75,bloom:false,refl:false,shadow:0,flakes:5000,mist:false,forest:.5,cap:true,min:0},
- low:{pr:1,bloom:true,glow:[4,8,16],refl:false,shadow:0,flakes:5000,mist:false,forest:.65,cap:true,min:15},
- medium:{pr:1.25,bloom:true,refl:'city',shadow:2048,flakes:12000,mist:true,forest:1,min:22},
- high:{pr:1.75,bloom:true,refl:'all',shadow:4096,flakes:26000,mist:true,forest:1,min:28}};
+// pr: sharpness, refl: 'all' | 'city' (without the forest) | false, forest: share of the wild trees drawn, lod: skip objects smaller than this many pixels, near: distance within which trees and columns keep their full shape,
+// cap: draw less often while nothing moves, min: Auto steps down below this many fps
+const QL={basic:{pr:.75,bloom:false,refl:false,shadow:0,flakes:5000,mist:false,forest:.5,lod:2,near:0,cap:true,min:0},
+ low:{pr:1,bloom:true,glow:[4,8,16],refl:false,shadow:0,flakes:5000,mist:false,forest:.65,lod:1.3,near:30,cap:true,min:24},
+ medium:{pr:1.25,bloom:true,refl:'city',shadow:2048,flakes:12000,mist:true,forest:1,lod:.8,near:70,min:24},
+ high:{pr:1.75,bloom:true,refl:'all',shadow:4096,flakes:26000,mist:true,forest:1,lod:.5,near:140,min:28}};
 const LV=['basic','low','medium','high'];
 const Q=(()=>{const tablet=/iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,touch=tablet||matchMedia('(pointer:coarse)').matches,
   phone=touch&&Math.min(screen.width,screen.height)<=600,mem=navigator.deviceMemory||8;
@@ -18,7 +19,7 @@ const qBtn=document.createElement('button');qBtn.dataset.act='quality';qBtn.titl
 const _renderRefl=renderRefl,BLACK=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);BLACK.needsUpdate=true;
 renderRefl=function(t){if(!water)return;const u=water.material.uniforms;if(Q.q.refl){if(REFL.rt)u.tR.value=REFL.rt.texture;_renderRefl(t);}else{u.t.value=t;u.tR.value=BLACK;}};
 function applyQuality(level){const q=Object.assign({},QL[level]);q.shadow=Math.min(q.shadow,renderer.capabilities.maxTextureSize);Q.cur=level;Q.q=q;LOQ.value=q.cap?1:0;post.div=q.glow||[2,4,8];
- FOREST.forEach(([m,keep])=>{if(m)m.count=keep+Math.round((m.userData.list.length-keep)*q.forest);});Q.since=Q.acc=0;Q.dts=[];
+ Q.since=Q.acc=0;Q.dts=[];
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q.pr));resize();
  post.on=q.bloom&&post.want;document.querySelector('#toolbar [data-act="glow"]').classList.toggle('on',post.on);
  const sh=q.shadow>0;

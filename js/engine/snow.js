@@ -48,7 +48,7 @@ function snowStep(){if(!SNW.ready){if(!DN.ready)return;initSnow();}
 
 function render(){
  dayStep();snowStep();{const t=clock.getElapsedTime();FRAMEHOOKS.forEach(f=>f(t));}
- renderRefl(clock.getElapsedTime());
+ drawShadows();renderRefl(clock.getElapsedTime());setDetail(camera.position,'main');
  if(!post.on){renderer.setRenderTarget(null);renderer.render(scene,camera);return;}
  renderer.setRenderTarget(post.rs);renderer.render(scene,camera);
  post.bright.uniforms.t.value=post.rs.texture;pass(post.bright,post.L[0].a);

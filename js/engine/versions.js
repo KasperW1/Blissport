@@ -28,7 +28,7 @@ vBtn.classList.toggle('on',VER.cur==='url');
 // first frame: tag the map pins of versioned landmarks, then show the chosen version
 FRAMEHOOKS.push(()=>{if(VER.ready||!DN.ready)return;VER.ready=true;
  LM.forEach(l=>{if(!l.ver)return;scene.children.forEach(o=>{if(o.isMesh&&!o.userData.ver&&Math.abs(o.position.x-(l.x-MW/2))<1e-4&&Math.abs(o.position.z-(l.y-MH/2))<1e-4)o.userData.ver=l.ver;});});
- applyVersion();mergeStatic();});
+ applyVersion();mergeStatic();splitCity();});
 // fewer draw calls: once the city is built, static one-off meshes that share a material (and map version) are merged into a single mesh.
 // Skipped: anything transparent/glowing (additive), shader materials, groups, the ground, water and the reflection-hidden planes.
 function mergeStatic(){scene.updateMatrixWorld(true);const G=new Map();

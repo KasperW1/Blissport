@@ -6,7 +6,7 @@ function pan(dx,dy){const k=radius*.0016,ct=Math.cos(theta),st=Math.sin(theta);t
 // hover: a cheap ground-plane hit + the district map; click (precise): also tests the buildings, so clicking a tower picks its own district
 const GPL=new THREE.Plane(new THREE.Vector3(0,1,0),0),HP=new THREE.Vector3();
 function pickAt(cx,cy,precise){const r=el.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
- let p=null,onB=false;if(precise){const h=ray.intersectObject(bodyM,false)[0];if(h){p=h.point;onB=true;}}
+ let p=null,onB=false;if(precise){const h=hitBuilding(ray);if(h){p=h.point;onB=true;}}
  if(!p){if(!ray.ray.intersectPlane(GPL,HP))return null;p=HP;}
  const mx=p.x+MW/2,my=p.z+MH/2;if(mx<0||my<0||mx>=MW||my>=MH)return null;
  if(!onB&&!landAt(mx,my))return null;const d=distAt(mx,my);return d>=0?d:null;}

@@ -3,7 +3,7 @@
 let slab,oc,otex,VW=1,VH=1,beacMat,DIMS=[];
 const LABELS=[],SPOTS=[];let SEL=new Set(),showLabels=true,showLM=true,autoRot=false,fly=null;
 const RMAX=480,target=new THREE.Vector3(-4,0,14);let theta=0,phi=.92,radius=230;
-let bodyM,FOREST=[]; // FOREST: [mesh, how many of its first instances are always drawn]
+let bodyM;
 function assemble(){
  const tex=new THREE.CanvasTexture(buildTexture());tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
  const side=new THREE.MeshLambertMaterial({color:0x0a0716});
@@ -35,7 +35,7 @@ function assemble(){
  DIMS=[[bodyM,.3],[propM,.3],[roofM,.3],[cylM,.3],[neonM,.12],[treeM,.3],[ncylM,.12]];
  DIMS.push([inst(HIPE,hipEndGeo(),roofM.material,true),.3]); // hip ends share the tiled roof material
  if(pineM)DIMS.push([pineM,.3]);
- FOREST=[[treeM,TREES.filter(b=>!b.wild).length],[pineM,0]];REFL.forest=[treeM,pineM].filter(Boolean);REFL.near=[[propM,nP],[cylM,nC],[neonM,nN]];
+ REFL.near=[[propM,nP],[cylM,nC],[neonM,nN]];
  const pts=(list,size,mat)=>{const p=new Float32Array(list.length*3),c=new Float32Array(list.length*3);list.forEach((l,i)=>{p.set([l.x-MW/2,l.h,l.y-MH/2],i*3);c.set(l.c||[1,.15,.15],i*3);});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));const P=new THREE.Points(g,mat);scene.add(P);return P;};
  const gt=glowTex([[0,'rgba(255,255,255,1)'],[.22,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']],64);
